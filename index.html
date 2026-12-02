@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111522">
+<title>Marchés &amp; concurrence · Quiz de SES</title>
+<meta name="description" content="Révise le chapitre 3 de SES en première avec 120 questions sur les séances 1 à 3, des graphiques interactifs et des corrections détaillées.">
+<meta name="author" content="Peter Burai">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marchés &amp; concurrence · Quiz de SES">
+<meta property="og:description" content="120 questions de SES en 12 séries, avec indices et corrections détaillées.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d8f78a'/%3E%3Cpath d='M16 45V33h8v12zm12 0V26h8v19zm12 0V18h8v27z' fill='%23263417'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#111522;--panel:#1a2030;--tile:#222a3c;--line:#374158;--text:#f4f4fa;--muted:#b6bfd5;--lime:#d8f78a;--blue:#b9bdfa;--red:#ffb7bd;--good:#c8f5a2;--radius:21px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 86% 0%,#24243e 0%,transparent 42%),var(--bg);color:var(--text);font:16px/1.53 system-ui,-apple-system,sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{color:inherit;cursor:pointer}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+[hidden]{display:none!important}
+.shell{width:min(1120px,100%);margin:auto;padding:0 28px 32px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:780;letter-spacing:-.02em}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--lime);color:#18210e}
+.mark i{width:15px;height:15px;display:block;background:linear-gradient(to top,#263417 0 100%) 0 100%/3px 6px no-repeat,linear-gradient(to top,#263417 0 100%) 6px 100%/3px 10px no-repeat,linear-gradient(to top,#263417 0 100%) 12px 100%/3px 15px no-repeat}
+.top-meta,.eyebrow,.stats-name,.label,.axis,.step{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.73rem;letter-spacing:.065em;text-transform:uppercase}
+.top-meta,.eyebrow,.label,.axis{color:var(--muted)}
+.hero{padding:38px 0 30px}
+.hero .eyebrow{color:var(--lime)}
+.hero h1{margin:4px 0 5px;font-size:clamp(2rem,7vw,3.8rem);line-height:1.04;letter-spacing:-.065em;font-weight:810}
+.hero p{margin:10px 0 0;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:21px;align-items:start}
+.panel,.side{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.panel{padding:clamp(19px,4vw,36px);background:linear-gradient(155deg,#1d2435,var(--panel) 40%);box-shadow:0 20px 52px #090c1580}
+.side{padding:20px;background:#171d2c}
+.side h2{font-size:1rem;margin:0 0 15px}
+.meta{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.meta .eyebrow{color:var(--blue)}
+.tag{background:#2b3250;color:#e3e3ff;border-radius:20px;padding:4px 9px;font-size:.76rem;white-space:nowrap}
+.question,.result-title{font-size:clamp(1.43rem,3.9vw,2.1rem);letter-spacing:-.039em;line-height:1.2;margin:16px 0 12px;text-wrap:pretty}
+.context{margin:12px 0;background:#242a40;border-left:3px solid #9299ec;border-radius:0 8px 8px 0;padding:12px 14px;color:#e1e4fd}
+.instruction,.muted{color:var(--muted);font-size:.91rem}
+.instruction{margin:0 0 13px}
+.options{display:grid;gap:8px}
+.option{min-height:54px;width:100%;display:flex;gap:11px;align-items:center;background:var(--tile);border:1px solid var(--line);border-radius:10px;text-align:left;padding:9px 13px}
+.option:not(:disabled):hover,.btn.secondary:hover,.step:hover{border-color:var(--blue)}
+.option[aria-pressed=true]{border-color:var(--lime);background:#333e34}
+.option .symbol{display:grid;place-items:center;flex:0 0 27px;height:27px;border:1px solid #65718c;border-radius:7px;color:var(--blue);font:700 .77rem ui-monospace,monospace}
+.option[aria-pressed=true] .symbol{background:var(--lime);color:#1a2911;border-color:var(--lime)}
+.option.order-taken{opacity:.5}
+.order-list{margin:0 0 11px;padding-left:28px;display:grid;gap:6px;color:var(--muted)}
+.order-list li{padding-left:4px}
+.order-list button{border:0;background:none;color:var(--text);text-align:left;text-decoration:underline;text-underline-offset:3px;padding:3px}
+.number-area{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.number-area input{background:#111522;color:var(--text);border:1px solid #75809a;padding:12px 15px;border-radius:10px;width:min(100%,220px)}
+.actions{border-top:1px solid var(--line);margin-top:22px;padding-top:17px;display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.actions>div{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid transparent;border-radius:10px;min-height:44px;padding:9px 14px;font-weight:690}
+.btn.primary{background:var(--lime);color:#1b280e}
+.btn.primary:not(:disabled):hover{background:#edffb7}
+.btn.secondary{background:transparent;border-color:var(--line)}
+.btn.hint{background:#292c48;color:#e5e3ff;border-color:#494d77}
+.hintbox{margin:13px 0 0;padding:12px 14px;border:1px solid #4f5681;border-radius:11px;background:#272c45;color:#e2e4ff}
+.hintbox p{margin:0}
+.report{margin-top:13px;color:var(--red)}
+.track{height:8px;background:#333c52;border-radius:9px;overflow:hidden}
+.track span{background:var(--lime);display:block;height:100%;border-radius:9px;transition:width .24s}
+.track-text{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:9px 0 0;font-size:.87rem}
+.stats-name{color:var(--muted)}
+.side hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.side p{margin:.4em 0}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.step{font-weight:750;min-height:37px;min-width:0;padding:0;background:var(--tile);border:1px solid var(--line);border-radius:8px}
+.step.done{background:#303e32;color:var(--lime)}
+.step[aria-current=true]{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
+.step.skipped{border-style:dashed;color:var(--blue)}
+.score{border-radius:14px;background:#283629;padding:16px 18px;margin:16px 0}
+.score strong{font-size:clamp(2rem,7vw,3rem);color:var(--lime);line-height:1;font-weight:820;letter-spacing:-.045em}
+.score span{display:block;color:#ddebcf;font-size:.88rem;margin-top:4px}
+.correction{background:var(--tile);border:1px solid var(--line);margin:8px 0;border-radius:11px}
+.correction summary{padding:11px 12px;cursor:pointer;font-weight:650}
+.correction summary .good{color:var(--good)}
+.correction summary .bad{color:var(--red)}
+.correction .details{padding:0 13px 11px;color:#e0e5f4;font-size:.94rem}
+.correction .details p{margin:6px 0}
+.breakdown{list-style:none;padding:0;display:grid;gap:7px}
+.breakdown li{padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px}
+.round-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.round-score{border:1px solid var(--line);border-radius:8px;padding:7px;text-align:center;background:var(--tile);font-size:.83rem}
+.chart{margin:14px 0 8px;border:1px solid var(--line);border-radius:13px;background:#141a29;padding:13px}
+.chart h3{margin:0;font-size:1rem}
+.chart figcaption{font-size:.78rem;color:var(--muted);margin:8px 0 0}
+.chart-scroll{overflow-x:auto;padding:5px 1px 2px}
+.plot{display:flex;align-items:stretch;position:relative;gap:3px;padding-top:24px;min-width:0}
+.plot.wide{min-width:480px}
+.gridline{position:absolute;left:36px;right:2px;bottom:calc(54px + var(--ratio) * 145px);border-top:1px solid #323b52;pointer-events:none}
+.gridline span{position:absolute;right:calc(100% + 5px);top:-9px;color:var(--muted);font:10px/16px ui-monospace,monospace}
+.plot .y-offset{flex:0 0 34px}
+.column{position:relative;z-index:1;flex:1;min-width:0;border:1px solid transparent;border-radius:8px;background:transparent;padding:0 3px;color:var(--muted);display:grid;grid-template-rows:145px 52px}
+.column:hover{background:#25314999;border-color:#7580b1}
+.column .well{display:flex;flex-direction:column;justify-content:end;align-items:center;min-width:0}
+.column .value{font-size:clamp(.65rem,1.8vw,.8rem);font-weight:700;white-space:nowrap;color:#e5e7ff;padding-bottom:2px}
+.column .bar{width:75%;max-width:67px;height:var(--height);flex:none;background:#959deb;border-radius:6px 6px 1px 1px}
+.column .tick{padding:5px 1px 0;align-self:start;line-height:1.2;font-size:clamp(.67rem,1.8vw,.85rem);overflow-wrap:anywhere}
+.column[aria-pressed=true]{border-color:var(--lime);background:#323b31bb;color:var(--lime)}
+.column[aria-pressed=true] .bar{background:var(--lime)}
+.column[aria-pressed=true] .value{color:var(--lime)}
+.footer{color:var(--muted);margin-top:27px;padding:18px 0 0;border-top:1px solid var(--line);font-size:.80rem;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.footer small{font-size:inherit}
+.report + .report{margin-top:4px}
+.review-tools{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 12px}
+.btn.secondary[aria-pressed=true]{border-color:var(--lime);color:var(--lime)}
+.chart-scroll{scrollbar-color:#66729e #141a29}
+.chart-scroll:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}.side{padding:16px 19px}.steps{grid-template-columns:repeat(10,1fr)}.hero{padding:25px 0 20px}.footer{margin-top:15px}}
+@media(max-width:480px){.shell{padding:0 12px 22px}.top{padding:13px 0}.top-meta{font-size:.61rem}.hero{padding:20px 3px 16px}.hero p{font-size:.86rem}.panel{padding:15px}.side{padding:13px}.steps{grid-template-columns:repeat(5,1fr)}.chart{padding:8px}.round-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true"><i></i></span> SES · Première</div>
+  <div class="top-meta">Chapitre 3 · Séances 1 à 3</div>
+</header>
+<section class="hero" aria-labelledby="titre">
+  <div class="eyebrow">Quiz de révision</div>
+  <h1 id="titre">Marchés &amp; concurrence</h1>
+  <p>120 questions · 12 séries mélangées · Correction après chaque série</p>
+</section>
+<div class="layout">
+  <main id="main" class="panel"></main>
+  <aside id="side" class="side" aria-label="Progression"></aside>
+</div>
+<footer class="footer"><small>© 2026 Peter Burai</small><span>SES · Marchés &amp; concurrence</span></footer>
+</div>
+<noscript>Ce quiz utilise JavaScript. Ouvre le fichier dans un navigateur pour jouer.</noscript>
+<script>
+'use strict';
+const bank = [
+  {"id":0,"lesson":1,"type":"graph","p":"Sélectionne les deux années où le montant total des sanctions a dépassé un milliard d’euros.","chart":{"title":"Montant total des sanctions","unit":"millions d’euros","source":"Doc 0 · Autorité de la concurrence, rapport annuel 2017","labels":["2009","2010","2011","2012","2013","2014","2015","2016","2017"],"values":[206.6,442.5,419.8,540.5,160.5,1013.6,1252.3,203.2,497.8],"max":1400},"key":[5,6],"hint":"Un milliard vaut 1 000 millions.","why":"2014 (1 013,6 M€) et 2015 (1 252,3 M€) dépassent le seuil de 1 000 M€."},
+  {"id":1,"lesson":1,"type":"graph","p":"Base 100 en 2009. Sélectionne toutes les années où l’indice est strictement inférieur à 100.","chart":{"title":"Montant total des sanctions","unit":"millions d’euros","source":"Doc 0 · Autorité de la concurrence, rapport annuel 2017","labels":["2009","2010","2011","2012","2013","2014","2015","2016","2017"],"values":[206.6,442.5,419.8,540.5,160.5,1013.6,1252.3,203.2,497.8],"max":1400},"key":[4,7],"hint":"Compare chaque barre à celle de 2009, qui vaut 206,6 M€.","why":"2013 (160,5 M€) et 2016 (203,2 M€) sont sous le montant de 2009. En 2009 l’indice vaut exactement 100."},
+  {"id":2,"lesson":1,"type":"graph","p":"Clique sur l’année qui se termine par la plus forte baisse en millions d’euros par rapport à l’année précédente.","chart":{"title":"Montant total des sanctions","unit":"millions d’euros","source":"Doc 0 · Autorité de la concurrence, rapport annuel 2017","labels":["2009","2010","2011","2012","2013","2014","2015","2016","2017"],"values":[206.6,442.5,419.8,540.5,160.5,1013.6,1252.3,203.2,497.8],"max":1400},"key":[7],"hint":"Compare les deux grandes chutes : 2012 à 2013 et 2015 à 2016.","why":"En 2016 la baisse est de 1 049,1 M€ par rapport à 2015, contre 380 M€ de 2012 à 2013."},
+  {"id":3,"lesson":1,"type":"graph","p":"Clique sur l’année qui se termine par la plus forte hausse en pourcentage par rapport à l’année précédente.","chart":{"title":"Montant total des sanctions","unit":"millions d’euros","source":"Doc 0 · Autorité de la concurrence, rapport annuel 2017","labels":["2009","2010","2011","2012","2013","2014","2015","2016","2017"],"values":[206.6,442.5,419.8,540.5,160.5,1013.6,1252.3,203.2,497.8],"max":1400},"key":[5],"hint":"Un départ très bas peut rendre le pourcentage très grand.","why":"En 2014, le montant augmente de 531,5 % par rapport à 2013. C’est la plus forte hausse relative du graphique."},
+  {"id":4,"lesson":1,"type":"graph","p":"Base 100 en 2013. Sélectionne les années où l’indice arrondi à l’unité vaut au moins 600.","chart":{"title":"Montant total des sanctions","unit":"millions d’euros","source":"Doc 0 · Autorité de la concurrence, rapport annuel 2017","labels":["2009","2010","2011","2012","2013","2014","2015","2016","2017"],"values":[206.6,442.5,419.8,540.5,160.5,1013.6,1252.3,203.2,497.8],"max":1400},"key":[5,6],"hint":"Un indice de 600 correspond à six fois la valeur de base.","why":"Six fois 160,5 M€ donne 963 M€. Seules les barres de 2014 et 2015 franchissent ce seuil."},
+  {"id":5,"lesson":1,"type":"graph","p":"Clique sur l’année dont le montant est le plus proche de la moyenne 2009–2012 (402,35 M€).","chart":{"title":"Montant total des sanctions","unit":"millions d’euros","source":"Doc 0 · Autorité de la concurrence, rapport annuel 2017","labels":["2009","2010","2011","2012","2013","2014","2015","2016","2017"],"values":[206.6,442.5,419.8,540.5,160.5,1013.6,1252.3,203.2,497.8],"max":1400},"key":[2],"hint":"Compare l’écart à 402,35 pour les barres proches.","why":"419,8 M€ en 2011 n’est qu’à 17,45 M€ de la moyenne, contre 40,15 M€ pour 2010."},
+  {"id":6,"lesson":1,"type":"num","p":"Calcule le taux de variation entre 2013 et 2014.","key":531.5,"digits":1,"unit":"%","hint":"La valeur de départ est 160,5 M€.","why":"(1 013,6 − 160,5) ÷ 160,5 × 100 ≈ +531,5 %. Le montant des sanctions a augmenté de 531,5 %.","context":"Doc 0 · 160,5 M€ en 2013 et 1 013,6 M€ en 2014."},
+  {"id":7,"lesson":1,"type":"num","p":"Calcule le taux de variation entre 2015 et 2016. Donne le résultat avec son signe.","key":-83.8,"digits":1,"unit":"%","hint":"Valeur d’arrivée moins valeur de départ.","why":"(203,2 − 1 252,3) ÷ 1 252,3 × 100 ≈ −83,8 %. Le montant a diminué de 83,8 %.","context":"Doc 0 · 1 252,3 M€ en 2015 et 203,2 M€ en 2016."},
+  {"id":8,"lesson":1,"type":"num","p":"Calcule le coefficient multiplicateur entre 2012 et 2013.","key":0.3,"digits":2,"unit":"","hint":"Fais arrivée ÷ départ. Une baisse donne un coefficient inférieur à 1.","why":"160,5 ÷ 540,5 ≈ 0,30. Le montant a été multiplié par environ 0,30.","context":"Doc 0 · 540,5 M€ en 2012 et 160,5 M€ en 2013."},
+  {"id":9,"lesson":1,"type":"num","p":"Calcule l’indice de 2015, base 100 en 2009.","key":606.1,"digits":1,"unit":"","hint":"Divise le montant 2015 par celui de l’année de base.","why":"1 252,3 ÷ 206,6 × 100 ≈ 606,1. Ce niveau correspond à une hausse de 506,1 % par rapport à la base.","context":"Doc 0 · 206,6 M€ en 2009 et 1 252,3 M€ en 2015."},
+  {"id":10,"lesson":1,"type":"num","p":"Calcule l’indice de 2013, base 100 en 2009.","key":77.7,"digits":1,"unit":"","hint":"L’indice doit être inférieur à 100 puisque le montant a baissé.","why":"160,5 ÷ 206,6 × 100 ≈ 77,7. Le montant se situe environ 22,3 % sous celui de 2009.","context":"Doc 0 · 206,6 M€ en 2009 et 160,5 M€ en 2013."},
+  {"id":11,"lesson":1,"type":"num","p":"Calcule la moyenne annuelle des sanctions sur 2009–2012, bornes incluses.","key":402.35,"digits":2,"unit":"M€","hint":"Il y a quatre années.","why":"(206,6 + 442,5 + 419,8 + 540,5) ÷ 4 = 402,35 M€ par an.","context":"Doc 0 · 206,6 ; 442,5 ; 419,8 ; 540,5 M€."},
+  {"id":12,"lesson":1,"type":"num","p":"Calcule la moyenne annuelle des sanctions sur 2012–2017, bornes incluses.","key":611.32,"digits":2,"unit":"M€","hint":"Compte les valeurs avant de choisir le diviseur.","why":"La somme vaut 3 667,9 M€. On la divise par 6, ce qui donne environ 611,32 M€ par an.","context":"Doc 0 · 540,5 ; 160,5 ; 1 013,6 ; 1 252,3 ; 203,2 ; 497,8 M€."},
+  {"id":13,"lesson":1,"type":"choice","p":"Le montant de 2016 représente 16,2 % de celui de 2015. Quelle phrase exprime la baisse en utilisant 2015 comme référence ?","options":["Entre 2015 et 2016, les sanctions ont diminué de 83,8 %.","Entre 2015 et 2016, les sanctions ont diminué de 16,2 %.","Entre 2015 et 2016, les sanctions ont diminué de 516 % en prenant 2016 comme dénominateur.","Entre 2015 et 2016, les sanctions ont baissé de 83,8 points de pourcentage."],"key":0,"hint":"Le taux décrit l’évolution relative de la valeur.","why":"Le signe indique la baisse, et le taux s’exprime en %. Il reste 16,2 % environ de la valeur de 2015.","context":""},
+  {"id":14,"lesson":1,"type":"choice","p":"Le coefficient 2013–2014 vaut environ 6,32. Quelle lecture est exacte ?","options":["Le montant de 2014 représente environ 6,32 fois celui de 2013.","Le montant de 2014 est supérieur d’environ 632 % à celui de 2013.","Le montant de 2014 représente environ 5,32 fois celui de 2013.","Le montant de 2014 est supérieur d’environ 63,2 % à celui de 2013."],"key":0,"hint":"Un coefficient indique un facteur de multiplication.","why":"On dit « multiplié par 6,32 ». Pour la hausse, on retire 1 avant de multiplier par 100.","context":""},
+  {"id":15,"lesson":1,"type":"multi","p":"Un indice vaut 125, base 100 l’année précédente. Quelles lectures sont correctes ?","options":["La valeur observée est 25 % plus élevée qu’à la date de référence.","Le coefficient par rapport à la base est de 1,25.","La valeur observée est supérieure de 125 % à celle de la date de référence.","Il faudrait une baisse de 25 % à partir du niveau observé pour revenir au niveau de base."],"key":[0,1],"hint":"L’indice de départ vaut 100.","why":"125 ÷ 100 = 1,25, soit une hausse de 25 % par rapport à l’année de base.","context":""},
+  {"id":16,"lesson":1,"type":"choice","p":"Un indice passe de 120 à 150. Quelle phrase décrit correctement le changement ?","options":["Une hausse de 30 points d’indice, soit 25 %.","Une hausse de 30 points d’indice, soit 30 %.","Une hausse de 30 points d’indice, soit 20 %.","Une hausse de 25 points d’indice, soit 30 %."],"key":0,"hint":"Pour une évolution relative, divise par 120.","why":"150 − 120 = 30 points d’indice et 30 ÷ 120 = 0,25.","context":""},
+  {"id":17,"lesson":1,"type":"num","p":"Le nouveau prix vaut 96 € après une hausse de 20 %. Quel était le prix de départ ?","key":80,"digits":0,"unit":"€","hint":"Le prix de départ a été multiplié par 1,20.","why":"96 ÷ 1,20 = 80 €. Retirer directement 20 % de 96 € donnerait un autre résultat.","context":""},
+  {"id":18,"lesson":1,"type":"num","p":"Un montant de départ vaut 240 €. Après une baisse de 15 %, quel est le montant final ?","key":204,"digits":0,"unit":"€","hint":"Convertis le taux en coefficient avant de multiplier.","why":"Le coefficient est 0,85. 240 × 0,85 = 204 €.","context":""},
+  {"id":19,"lesson":1,"type":"num","p":"Un indice est de 88 avec une référence de 250 €. Quelle est la valeur observée ?","key":220,"digits":0,"unit":"€","hint":"L’indice 88 correspond à 88 % de la référence.","why":"250 × 0,88 = 220 €.","context":""},
+  {"id":20,"lesson":1,"type":"num","p":"Un prix monte de 50 %, puis baisse de 20 %. Quel est le taux global par rapport au prix de départ ?","key":20,"digits":0,"unit":"%","hint":"Multiplie les deux coefficients.","why":"1,50 × 0,80 = 1,20. Le prix a augmenté de 20 % au total.","context":""},
+  {"id":21,"lesson":1,"type":"num","p":"Un prix baisse de 20 %. De quel pourcentage doit-il ensuite augmenter pour revenir au prix initial ?","key":25,"digits":0,"unit":"%","hint":"Pars de 100 €, puis calcule le taux de 80 € à 100 €.","why":"(100 − 80) ÷ 80 × 100 = 25 %. La base de la seconde variation a changé.","context":""},
+  {"id":22,"lesson":1,"type":"num","p":"Un montant passe de 350 à 280, puis revient à 315. Quel est le taux global par rapport à 350 ?","key":-10,"digits":0,"unit":"%","hint":"Pour l’évolution totale, seules les valeurs initiale et finale sont nécessaires.","why":"(315 − 350) ÷ 350 × 100 = −10 %.","context":""},
+  {"id":23,"lesson":1,"type":"choice","p":"A augmente de 50 € en passant de 100 à 150 €. B augmente de 50 € en passant de 250 à 300 €. Compare leurs hausses.","options":["Même hausse en euros, hausse relative plus forte pour A.","Même hausse en euros, hausse relative identique.","Même hausse en euros, hausse relative plus forte pour B.","Même hausse en euros, mais les taux sont impossibles à comparer."],"key":0,"hint":"Le dénominateur est différent.","why":"A augmente de 50 % et B de 20 %. La même hausse en euros pèse plus sur une petite valeur de départ.","context":""},
+  {"id":24,"lesson":1,"type":"choice","p":"Le montant total des sanctions triple. Quelle hausse cela représente-t-il ?","options":["+200 %","+300 %","+150 %","+100 %"],"key":0,"hint":"Tripler signifie passer de 100 à 300.","why":"La hausse est de 200 pour une base de 100, soit +200 %.","context":""},
+  {"id":25,"lesson":1,"type":"choice","p":"Que signifie un coefficient multiplicateur de 0,30 ?","options":["Il reste 30 % de la valeur initiale, soit une baisse de 70 %.","Il reste 70 % de la valeur initiale, soit une baisse de 30 %.","Il reste 30 % de la valeur initiale, soit une baisse de 30 %.","Il reste 70 % de la valeur initiale, soit une baisse de 70 %."],"key":0,"hint":"La part qui reste et la part perdue s’additionnent.","why":"Il reste 30 % du départ. La différence par rapport à 100 % est de 70 %.","context":""},
+  {"id":26,"lesson":1,"type":"choice","p":"Pourquoi un indice base 100 permet-il de comparer deux séries qui n’ont pas la même unité ?","options":["Chaque série est rapportée à sa propre valeur de référence.","Les deux séries sont rapportées à la valeur de départ de la première.","Chaque série est rapportée à sa valeur maximale sur la période.","Les deux séries sont rapportées à la moyenne de leurs valeurs de départ."],"key":0,"hint":"Au départ, les deux indices valent 100.","why":"Les indices comparent des évolutions relatives à chaque base, même lorsque les niveaux d’origine ont des unités différentes.","context":""},
+  {"id":27,"lesson":1,"type":"choice","p":"En juillet 2025, A vaut 400 € et B vaut 80 €. En juillet 2026, indices base 2025 : A = 110 et B = 125. Quelle série a augmenté le plus en euros ?","options":["A gagne 40 € et B gagne 20 €.","A gagne 10 € et B gagne 25 €.","A gagne 44 € et B gagne 25 €.","A gagne 36 € et B gagne 16 €."],"key":0,"hint":"Transforme les hausses relatives en euros.","why":"A : 400 × 10 % = 40 €. B : 80 × 25 % = 20 €.","context":""},
+  {"id":28,"lesson":1,"type":"order","p":"Remets dans l’ordre les étapes pour calculer et interpréter un taux de variation.","options":["Repérer les valeurs de départ et d’arrivée.","Soustraire la valeur de départ à la valeur d’arrivée.","Diviser la différence par la valeur de départ.","Multiplier par 100 et rédiger une phrase datée."],"key":[0,1,2,3],"hint":"On cherche d’abord la différence, puis on la rapporte à une référence.","why":"Le taux de variation est (arrivée − départ) ÷ départ × 100.","context":""},
+  {"id":29,"lesson":1,"type":"order","p":"Remets dans l’ordre les valeurs de la plus forte baisse à la plus forte hausse.","options":["Coefficient 0,70","Indice 90, base 100","Taux de 0 %","Indice 115, base 100","Coefficient 1,50"],"key":[0,1,2,3,4],"hint":"Convertis tout en taux de variation.","why":"Les taux correspondants sont −30 %, −10 %, 0 %, +15 % et +50 %.","context":""},
+  {"id":30,"lesson":1,"type":"multi","p":"Quelles informations faut-il pour rédiger une phrase de lecture complète d’un indice ?","options":["La variable étudiée et la date observée.","La valeur de l’indice et l’année de référence.","La valeur brute de référence et son unité sont indispensables, même si on lit seulement l’indice.","Le taux de variation avec l’année immédiatement précédente doit toujours être donné."],"key":[0,1],"hint":"Un indice utilise toujours une référence.","why":"Une phrase donne la variable, la date observée, la valeur de l’indice et la base.","context":""},
+  {"id":31,"lesson":1,"type":"choice","p":"En 2015, les sanctions atteignent 1 252,3 M€. Qu’est-ce que cette donnée permet de conclure à elle seule ?","options":["La somme des montants des sanctions prononcées en 2015 est de 1 252,3 M€.","La moyenne des montants par sanction prononcée en 2015 est de 1 252,3 M€.","La hausse du montant total des sanctions par rapport à 2014 est de 1 252,3 M€.","Le montant cumulé des sanctions depuis l’année de référence est de 1 252,3 M€."],"key":0,"hint":"Lis exactement le titre et l’unité du doc 0.","why":"Un montant total ne donne ni le nombre d’affaires, ni la sanction moyenne par entreprise, ni à lui seul l’intensité de la concurrence.","context":""},
+  {"id":32,"lesson":1,"type":"choice","p":"Pour obtenir la moyenne annuelle entre 2012 et 2017 inclus, par quoi divise-t-on la somme ?","options":["6","5","7","4"],"key":0,"hint":"Compte 2012 et 2017.","why":"2012, 2013, 2014, 2015, 2016 et 2017 donnent bien six observations.","context":""},
+  {"id":33,"lesson":1,"type":"multi","p":"Un élève écrit « (100 − 80) ÷ 100 = 0,2, donc +0,2 % ». Quelles corrections faut-il faire ?","options":["Diviser par 80, la valeur de départ.","Multiplier le résultat par 100 pour l’exprimer en pourcentage.","Diviser par 90 pour prendre en compte les deux valeurs.","Garder le calcul avec 100 et lire le résultat comme une hausse de 20 % du départ."],"key":[0,1],"hint":"La valeur finale est supérieure à la valeur initiale.","why":"Le bon calcul est (100 − 80) ÷ 80 × 100 = +25 %.","context":""},
+  {"id":34,"lesson":1,"type":"num","p":"La valeur arrive à 180 après avoir été multipliée par 1,50. Quel est son niveau initial ?","key":120,"digits":0,"unit":"","hint":"Divise la valeur finale par le coefficient.","why":"180 ÷ 1,50 = 120.","context":""},
+  {"id":35,"lesson":1,"type":"num","p":"Le salaire de A est à l’indice 106 en 2026 et celui de B à l’indice 107, base 2025 pour chacun. De combien de points le taux de hausse de B dépasse-t-il celui de A ?","key":1,"digits":0,"unit":"point","hint":"Les deux années de base ont un indice de 100.","why":"Les taux sont +7 % et +6 %. L’écart entre ces deux taux vaut 1 point de pourcentage.","context":""},
+  {"id":36,"lesson":1,"type":"choice","p":"De 2013 à 2014, on lit « +531,5 % ». Quel coefficient est cohérent avec cette forte hausse ?","options":["Environ 6,32","Environ 5,32","Environ 6,53","Environ 5,53"],"key":0,"hint":"Ajoute 1 au taux écrit sous forme décimale.","why":"1 + 5,315 = 6,315, soit 6,32 environ.","context":""},
+  {"id":37,"lesson":1,"type":"num","p":"En 2014, les sanctions valent 1 013,6 M€. En 2015, 1 252,3 M€. Quel est l’écart en millions d’euros ?","key":238.7,"digits":1,"unit":"M€","hint":"Ici on demande un écart absolu.","why":"1 252,3 − 1 013,6 = 238,7 M€.","context":""},
+  {"id":38,"lesson":1,"type":"graph","p":"Trois indices sont donnés pour 2026, base 100 en 2025. Clique sur la série qui a baissé en un an.","chart":{"title":"Indices en 2026","labels":["A","B","C"],"values":[108,94,100],"unit":"indice","max":120,"source":"Exemple fictif"},"key":[1],"hint":"Une baisse place l’indice sous 100.","why":"B a baissé de 6 %. A a monté de 8 % et C est stable."},
+  {"id":39,"lesson":1,"type":"choice","p":"Dans un tableau, la part d’une entreprise passe de 35 % à 42 %. Quelle phrase répond à « de combien de points » ?","options":["Elle gagne 7 points de pourcentage.","Elle augmente de 7 % par rapport à sa part initiale.","Elle gagne 20 points de pourcentage.","Elle gagne 0,07 point de pourcentage."],"key":0,"hint":"Pour un écart en points, soustrais les pourcentages.","why":"42 − 35 = 7 points. L’évolution relative vaut 7 ÷ 35 = 20 %, ce qui répondrait à une autre question.","context":""},
+  {"id":40,"lesson":2,"type":"choice","p":"Airbus et Boeing réalisent presque toutes les ventes d’avions de ligne. Quelle justification tient compte de la structure de ce marché ?","options":["C’est un oligopole car deux offreurs concentrent les ventes.","C’est un monopole car chaque constructeur est le seul à vendre ses propres modèles.","C’est une concurrence monopolistique car les deux constructeurs proposent des modèles différents.","C’est une concurrence parfaite si les deux constructeurs visent les mêmes clients."],"key":0,"hint":"Un marché avec deux vendeurs principaux porte un nom précis.","why":"Airbus et Boeing illustrent un oligopole, appelé duopole lorsqu’il y a deux offreurs.","context":""},
+  {"id":41,"lesson":2,"type":"choice","p":"Des dizaines de créateurs vendent des vêtements. Leurs styles et clientèles diffèrent. Comment classer ce marché ?","options":["Concurrence monopolistique","Monopole","Oligopole","Concurrence parfaite"],"key":0,"hint":"Les offreurs sont nombreux, mais leurs produits se distinguent.","why":"La différenciation des vêtements donne aux créateurs une marge sur le prix.","context":""},
+  {"id":42,"lesson":2,"type":"choice","p":"Dans une ville, une seule équipe propose des billets pour des matchs de baseball. Quel est le cas du marché local ?","options":["Monopole","Oligopole","Concurrence monopolistique","Concurrence parfaite"],"key":0,"hint":"La zone pertinente est la ville.","why":"Un seul vendeur sur ce marché local caractérise un monopole.","context":""},
+  {"id":43,"lesson":2,"type":"choice","p":"Beaucoup d’acheteurs et de vendeurs échangent du blé de même qualité. Aucun ne peut influencer le prix seul. Quel modèle ces hypothèses illustrent-elles ?","options":["Concurrence parfaite","Monopole","Oligopole","Concurrence monopolistique"],"key":0,"hint":"Teste à la fois le nombre d’agents et la similitude du produit.","why":"Le cas réunit l’atomicité et l’homogénéité, les deux hypothèses travaillées en classe.","context":""},
+  {"id":44,"lesson":2,"type":"choice","p":"Dans le cas de la vidéo à la demande du cours, quelques plateformes concentrent les abonnements et proposent des catalogues différents. Quelle analyse convient ?","options":["C’est un oligopole avec des offres différenciées.","C’est une concurrence monopolistique dès lors que les catalogues sont différents.","C’est un monopole pour l’ensemble du marché, car chaque plateforme a des exclusivités.","C’est une concurrence parfaite si les abonnés ont plusieurs plateformes à leur disposition."],"key":0,"hint":"Concentre-toi sur les principaux offreurs.","why":"Les quelques grands vendeurs constituent un oligopole.","context":""},
+  {"id":45,"lesson":2,"type":"choice","p":"Chaque boulangerie d’une grande ville a ses recettes et sa clientèle. Une hausse modérée des prix ne lui fait pas perdre tous ses clients. Quel modèle correspond ?","options":["Concurrence monopolistique","Monopole","Oligopole","Concurrence parfaite"],"key":0,"hint":"Les spécialités distinguent les nombreux vendeurs.","why":"Les boulangeries restent concurrentes, mais la différenciation crée un certain pouvoir de marché.","context":""},
+  {"id":46,"lesson":2,"type":"choice","p":"Deux entreprises fabriquent le même aluminium et couvrent la production mondiale. Quelle analyse associe correctement les deux hypothèses ?","options":["Le produit est homogène, mais l’atomicité de l’offre manque.","Le produit est homogène et l’atomicité existe, car aucune entreprise n’est seule.","Le produit est différencié parce qu’il y a deux fabricants, et l’offre est peu atomisée.","Le produit est différencié et l’offre est atomisée si les deux fabricants ont la même taille."],"key":0,"hint":"Une des deux hypothèses de concurrence parfaite manque.","why":"Il y a seulement deux vendeurs. L’homogénéité du produit ne suffit pas à créer l’atomicité.","context":""},
+  {"id":47,"lesson":2,"type":"choice","p":"Un fournisseur est seul à vendre un produit dans une zone délimitée. Il y a des milliers de clients. Quel modèle ?","options":["Monopole","Oligopole","Concurrence monopolistique","Concurrence parfaite"],"key":0,"hint":"Compte les offreurs, pas les acheteurs.","why":"Le nombre élevé de clients est compatible avec un seul offreur.","context":""},
+  {"id":48,"lesson":2,"type":"choice","p":"Produits identiques, centaines d’acheteurs, un seul vendeur. Quelle hypothèse est mise en défaut dans ce cas ?","options":["Seule l’atomicité de l’offre est clairement mise en défaut.","Seule l’atomicité des acheteurs est clairement mise en défaut.","Seule l’homogénéité est clairement mise en défaut.","L’homogénéité et l’atomicité de l’offre sont toutes deux mises en défaut."],"key":0,"hint":"Même produit ne veut pas dire grand nombre de vendeurs.","why":"Le vendeur unique a du poids sur le marché. L’homogénéité est donnée dans l’énoncé.","context":""},
+  {"id":49,"lesson":2,"type":"choice","p":"Le sucre sans marque de deux magasins rend exactement le même service aux clients. Quelle idée le document 1 veut-il illustrer ?","options":["L’homogénéité, car les acheteurs peuvent traiter les deux produits comme équivalents.","L’atomicité, car les deux magasins vendent un article équivalent.","La concurrence parfaite, car l’identité des produits suffit à l’établir.","La différenciation, car le sucre est vendu dans deux magasins différents."],"key":0,"hint":"La question porte sur la comparaison des produits.","why":"Les produits sont perçus comme équivalents, ce qui permet aux clients de les comparer surtout par le prix.","context":""},
+  {"id":50,"lesson":2,"type":"choice","p":"De nombreux producteurs vendent le même bien, mais trois gros acheteurs concentrent les commandes. Que conclure ?","options":["L’atomicité peut être mise en défaut du côté de la demande.","L’atomicité du côté de l’offre suffit à établir la concurrence parfaite.","Les trois gros acheteurs mettent surtout en défaut l’homogénéité.","Le poids des trois acheteurs établit un oligopole du côté des vendeurs."],"key":0,"hint":"L’atomicité concerne les deux côtés du marché.","why":"Des acheteurs très concentrés peuvent peser sur le marché, même avec beaucoup de producteurs.","context":""},
+  {"id":51,"lesson":2,"type":"choice","p":"Pourquoi un producteur de blé dans le modèle concurrentiel accepte-t-il le prix du marché ?","options":["Sa part est faible et les acheteurs trouvent du blé équivalent ailleurs.","Il vend un produit homogène, ce qui le rend preneur de prix même si l’offre est concentrée.","Les producteurs sont nombreux, ce qui suffit même si leurs produits sont très différents.","Il suit le prix annoncé par le plus grand producteur pour maintenir un prix commun."],"key":0,"hint":"Combine atomicité et homogénéité.","why":"Un vendeur isolé a peu de pouvoir sur le prix quand les clients peuvent se fournir ailleurs au prix du marché.","context":""},
+  {"id":52,"lesson":2,"type":"choice","p":"Un vendeur dominant possède 92 % des ventes, et trois petits concurrents se partagent le reste. Quelle lecture est rigoureuse ?","options":["Forte domination et atomicité mise en défaut.","Monopole strict car sa part dépasse 90 %.","Atomicité respectée tant que plusieurs vendeurs gardent une part du marché.","Atomicité impossible à juger sans connaître la qualité des produits."],"key":0,"hint":"Un monopole au sens strict suppose un seul vendeur.","why":"Une part dominante signifie que certains acteurs peuvent peser sur le marché. Des concurrents existent encore.","context":""},
+  {"id":53,"lesson":2,"type":"multi","p":"Dans les exemples du doc 1, lesquels illustrent directement l’homogénéité ?","options":["Le blé français et américain de qualité comparable.","Le sucre sans marque qui satisfait le même besoin.","Le gaz sans différence significative de qualité.","Airbus et Boeing sont deux constructeurs dominants.","Une plateforme concentre plus de 90 % des ventes."],"key":[0,1,2],"hint":"Cherche les exemples qui décrivent les caractéristiques du bien.","why":"Les cas du blé, du sucre et du gaz comparent les biens. Le nombre d’offreurs et leur poids renseignent sur l’atomicité.","context":""},
+  {"id":54,"lesson":2,"type":"multi","p":"Lesquels sont des indices d’atomicité mise en défaut ?","options":["Deux entreprises fournissent toute la production mondiale d’aluminium.","Une plateforme détient plus de 90 % des ventes.","Le gaz est de qualité comparable entre vendeurs.","Les marques de vêtements proposent des styles différents."],"key":[0,1],"hint":"Cherche les indices sur le nombre et le poids des acteurs.","why":"L’atomicité renvoie au poids des acteurs. Les différences de qualité ou de style renseignent sur l’homogénéité.","context":""},
+  {"id":55,"lesson":2,"type":"choice","p":"Pourquoi le cas du gaz de la mer du Nord dépend-il du marché que l’on étudie ?","options":["Les vendeurs locaux peuvent ne représenter qu’une faible part de l’offre mondiale.","La concentration observée localement peut être transposée directement au marché mondial.","L’homogénéité du gaz permet de conclure à l’atomicité aux deux échelles.","Le prix mondial doit surtout refléter le nombre de producteurs dans une seule région."],"key":0,"hint":"Compare la production régionale à la production mondiale.","why":"Le prix peut se former sur un marché mondial où la zone étudiée a peu de poids.","context":""},
+  {"id":56,"lesson":2,"type":"choice","p":"Quel fait permettrait d’écarter la concurrence parfaite entre nombreux vendeurs de vêtements ?","options":["Une partie des clients reste fidèle à un style de vêtements précis.","Les clients changent facilement d’enseigne pour acheter un vêtement équivalent.","Les magasins sont petits et détiennent des parts comparables.","Les clients trouvent chez plusieurs enseignes la même gamme de produits."],"key":0,"hint":"Le nombre de vendeurs ne suffit pas.","why":"La différenciation met en défaut l’homogénéité. Les enseignes ont donc une marge de manœuvre sur leurs prix.","context":""},
+  {"id":57,"lesson":2,"type":"choice","p":"Le billet d’un match à Grenoble est-il forcément un concurrent direct d’un billet dans une ville lointaine ?","options":["Cela dépend si les acheteurs remplaceraient un billet par l’autre malgré la distance.","Oui, dès que les deux billets concernent le même sport et la même compétition.","Oui, dès que les prix des deux billets sont proches.","Non, le marché d’un événement correspond nécessairement à la ville où il a lieu."],"key":0,"hint":"Définis le marché du point de vue de l’acheteur.","why":"Le marché pertinent dépend notamment des solutions de remplacement disponibles pour les acheteurs.","context":""},
+  {"id":58,"lesson":2,"type":"choice","p":"Que montrent les jeux mobiles et les podcasts envisagés par Netflix dans le cours ?","options":["Une stratégie de différenciation pour attirer et fidéliser des abonnés.","Une stratégie de prix visant à décourager l’entrée de nouvelles plateformes.","Une stratégie de contrôle d’une ressource indispensable à toute plateforme.","Une stratégie qui rend les abonnements plus homogènes et faciles à comparer."],"key":0,"hint":"Netflix cherche à distinguer son offre.","why":"L’entreprise ajoute des services qui rendent son abonnement différent de ceux de ses concurrents.","context":""},
+  {"id":59,"lesson":2,"type":"choice","p":"Dans le récit simplifié du doc 2, que change l’arrivée d’autres grandes plateformes ?","options":["Le passage à quelques grands offreurs dans le marché défini par le document.","Le passage immédiat à la concurrence parfaite dès l’arrivée d’un deuxième offreur.","Le maintien d’un monopole sur l’ensemble de la vidéo à la demande car chaque catalogue reste unique.","Le passage à une concurrence monopolistique dès que les catalogues deviennent différents."],"key":0,"hint":"Compare « un » et « quelques ».","why":"La structure passe du monopole décrit dans le récit à un oligopole. L’arrivée de quelques rivaux accroît les choix.","context":""},
+  {"id":60,"lesson":2,"type":"choice","p":"Quel énoncé illustre un faiseur de prix ?","options":["Une marque relève seule son prix et conserve une partie de sa clientèle.","Un petit producteur augmente son prix au même rythme que le cours mondial.","Un revendeur affiche au même prix que ses concurrents un produit équivalent.","Un exploitant accepte le prix du jour pour continuer à vendre le même volume."],"key":0,"hint":"Le pouvoir de marché laisse une marge de décision.","why":"La possibilité d’influencer son prix tout en gardant des ventes illustre un pouvoir de marché.","context":""},
+  {"id":61,"lesson":2,"type":"choice","p":"Quelle différence aide le plus à distinguer oligopole et concurrence monopolistique ?","options":["Le petit nombre d’offreurs importants dans le premier cas.","La différenciation des offres, qui caractérise uniquement le premier cas.","L’atomicité, qui caractérise le premier cas mais pas le second.","L’homogénéité des produits, qui suffit à reconnaître le premier cas."],"key":0,"hint":"On peut avoir des produits différenciés dans les deux cas.","why":"L’oligopole se distingue par le petit nombre d’offreurs majeurs. La concurrence monopolistique comporte de nombreux offreurs différenciés.","context":""},
+  {"id":62,"lesson":2,"type":"order","p":"Classe les situations du moins concurrentiel au plus concurrentiel selon le modèle du cours.","options":["Monopole","Oligopole","Concurrence monopolistique","Concurrence parfaite"],"key":[0,1,2,3],"hint":"Passe d’un seul vendeur à quelques-uns, puis à beaucoup.","why":"Monopole → oligopole → concurrence monopolistique → concurrence parfaite dans le classement simplifié du cours.","context":""},
+  {"id":63,"lesson":2,"type":"order","p":"Remets dans l’ordre le raisonnement qui permet d’identifier la structure d’un marché.","options":["Délimiter le produit et la zone étudiés.","Repérer le nombre et le poids des offreurs.","Vérifier si les produits sont homogènes ou différenciés.","Nommer la structure et justifier avec ces éléments."],"key":[0,1,2,3],"hint":"On ne peut compter les offreurs qu’après avoir défini le marché.","why":"Une même entreprise peut avoir beaucoup de concurrents sur un marché large et très peu sur un marché local.","context":""},
+  {"id":64,"lesson":2,"type":"graph","p":"Sélectionne les deux offreurs qui cumulent 95 % du marché.","chart":{"title":"Parts des fabricants d’avions de ligne","labels":["A","B","C","D","E"],"values":[51,44,2,2,1],"unit":"%","max":100,"source":"Exemple fictif"},"key":[0,1],"hint":"Cherche les deux barres très éloignées des autres.","why":"A détient 51 % et B 44 %. Ensemble, ils cumulent 95 % : l’offre est concentrée."},
+  {"id":65,"lesson":2,"type":"graph","p":"Sur ce marché, sélectionne les offreurs qui détiennent chacun moins de 5 % des ventes.","chart":{"title":"Parts des fabricants d’avions de ligne","labels":["A","B","C","D","E"],"values":[51,44,2,2,1],"unit":"%","max":100,"source":"Exemple fictif"},"key":[2,3,4],"hint":"Lis chaque barre individuellement.","why":"C et D ont 2 % chacun et E a 1 %. Leur présence ne suffit pas à rendre le marché atomisé."},
+  {"id":66,"lesson":2,"type":"graph","p":"Clique sur le marché le plus proche de l’atomicité. Les produits sont identiques et les acheteurs nombreux partout.","chart":{"title":"Part du plus grand vendeur","labels":["Marché A","Marché B","Marché C","Marché D"],"values":[80,36,2,52],"unit":"%","max":100,"source":"Exemple fictif"},"key":[2],"hint":"La plus petite part du premier vendeur indique un pouvoir individuel plus faible.","why":"Sur C, même le plus grand vendeur ne détient que 2 %."},
+  {"id":67,"lesson":2,"type":"graph","p":"Clique sur le marché où l’offre est la plus concentrée d’après cet indicateur.","chart":{"title":"Part cumulée des trois premiers vendeurs","labels":["A","B","C","D"],"values":[18,63,38,92],"unit":"%","max":100,"source":"Exemple fictif"},"key":[3],"hint":"Une part cumulée haute signale que les trois plus grands pèsent lourd.","why":"Sur D, les trois premiers vendeurs réalisent à eux seuls 92 % des ventes."},
+  {"id":68,"lesson":2,"type":"graph","p":"Clique sur la zone qui correspond à un monopole local. Chaque équipe y vend uniquement ses propres billets.","chart":{"title":"Nombre d’équipes de baseball par ville","labels":["A","B","C","D"],"values":[3,1,2,5],"unit":"équipes","max":6,"source":"Exemple fictif"},"key":[1],"hint":"Un monopole local correspond à une seule équipe dans la ville.","why":"En B, une seule équipe vend des billets sur le marché local considéré."},
+  {"id":69,"lesson":2,"type":"graph","p":"Sélectionne les deux années qui illustrent un duopole dans cet exemple.","chart":{"title":"Nombre d’offreurs sur le marché","labels":["2020","2021","2022","2023","2024"],"values":[1,2,2,4,5],"unit":"offreurs","max":6,"source":"Exemple fictif"},"key":[1,2],"hint":"Le préfixe « duo » signifie deux.","why":"En 2021 et en 2022, deux offreurs se partagent le marché."},
+  {"id":70,"lesson":2,"type":"multi","p":"Quelles affirmations peuvent être vraies pour une entreprise en oligopole ?","options":["Elle surveille les prix de ses principaux rivaux.","Elle peut se démarquer par des produits différenciés.","Elle est preneuse de prix du seul fait qu’il existe plusieurs vendeurs.","Elle ne dispose d’un pouvoir de marché que si elle devient l’unique vendeuse."],"key":[0,1],"hint":"Quelques concurrents continuent d’influencer ses choix.","why":"Un oligopole compte quelques offreurs. Chacun fait ses choix de prix et d’offre en tenant compte des autres.","context":""},
+  {"id":71,"lesson":2,"type":"choice","p":"Les prix de deux stations sont identiques aujourd’hui. Que peut-on établir avec cette seule observation ?","options":["Seulement que leurs prix coïncident à cette date.","Que leur prix commun résulte d’une concertation plutôt que d’une réaction indépendante.","Que les deux stations acceptent un prix déterminé par un marché parfaitement concurrentiel.","Que les deux stations ont des coûts identiques pour ce carburant."],"key":0,"hint":"Un résultat observé peut avoir plusieurs causes.","why":"Des prix identiques peuvent s’expliquer par des coûts comparables, la concurrence ou d’autres raisons. Il faudrait des informations sur un accord.","context":""},
+  {"id":72,"lesson":2,"type":"choice","p":"Comment un produit homogène peut-il être vendu sur un marché imparfaitement concurrentiel ?","options":["Si quelques entreprises concentrent l’offre du produit.","Si les prix sont identiques parce que de nombreux petits vendeurs suivent le cours du marché.","Si beaucoup de petits vendeurs ont des coûts différents mais restent preneurs de prix.","Si les producteurs sont nombreux et que les acheteurs passent facilement de l’un à l’autre."],"key":0,"hint":"Homogénéité et atomicité sont deux conditions différentes.","why":"Un oligopole peut vendre un bien homogène. Le petit nombre d’offreurs met en défaut l’atomicité.","context":""},
+  {"id":73,"lesson":2,"type":"choice","p":"Une marque vend une basket différente. Un élève écrit « la marque est donc en monopole ». Quelle objection répond le mieux ?","options":["D’autres marques proposent des baskets que les clients peuvent choisir à la place.","Les baskets différentes deviennent homogènes dès lors qu’elles ont le même usage général.","Le monopole se détermine en comptant les modèles d’une seule marque.","Il faut compter les marques uniquement si leurs baskets coûtent exactement le même prix."],"key":0,"hint":"Distingue la marque particulière et le marché étudié.","why":"La différenciation crée un certain pouvoir de marché, même quand les concurrents offrent des produits de remplacement.","context":""},
+  {"id":74,"lesson":2,"type":"choice","p":"Quelle phrase justifie le mieux le classement du marché des restaurants de Neyrpic dans le cours ?","options":["Plusieurs restaurants vendent des repas qui se distinguent par leurs menus.","La variété des menus suffit à prouver que quelques restaurants dominent les ventes.","Le centre commercial constitue un seul lieu de vente, donc un seul offreur.","Les restaurants servent le même besoin, donc leurs offres sont homogènes."],"key":0,"hint":"Observe la variété des menus et des ambiances.","why":"Le cours utilise cet exemple pour illustrer la concurrence monopolistique.","context":""},
+  {"id":75,"lesson":2,"type":"choice","p":"Une entreprise souhaite relever son prix. Dans quel cas le risque de perdre presque tous ses clients est-il le plus grand ?","options":["Beaucoup de vendeurs proposent le même produit au prix du marché.","Un seul producteur possède une technologie unique.","Sa marque a une clientèle très fidèle.","Les concurrents ne peuvent accéder à la ressource nécessaire."],"key":0,"hint":"Plus les clients peuvent changer de vendeur facilement, plus ils sont sensibles à cet écart.","why":"En concurrence parfaite, un vendeur isolé qui fait payer plus cher perd ses clients au profit d’offres équivalentes.","context":""},
+  {"id":76,"lesson":2,"type":"choice","p":"Quel énoncé donne une définition complète de l’atomicité ?","options":["Offreurs et demandeurs sont assez nombreux et petits pour qu’aucun ne pèse seul sur le prix.","Les vendeurs sont suffisamment nombreux, quelle que soit la concentration des commandes.","Les acheteurs peuvent choisir des produits équivalents, quel que soit le nombre de vendeurs.","Les entreprises proposent le même prix, ce qui suffit à établir leur faible poids individuel."],"key":0,"hint":"Il faut parler du poids individuel de chaque acteur.","why":"L’atomicité combine la multitude d’acteurs et leur faible influence individuelle.","context":""},
+  {"id":77,"lesson":2,"type":"num","p":"Une entreprise détient 92 % d’un marché. Quelle part totale reste-t-il à tous les autres vendeurs ?","key":8,"digits":0,"unit":"%","hint":"Les parts de marché totalisent 100 %.","why":"Il reste 8 % aux autres vendeurs. Cela indique une forte domination dans le marché défini.","context":""},
+  {"id":78,"lesson":2,"type":"choice","p":"Une ville passe de deux à dix restaurants qui ont des menus différents. Quelle évolution est la plus plausible dans le modèle du cours ?","options":["L’offre devient moins concentrée et les restaurants restent différenciés.","L’offre devient moins concentrée et les menus deviennent homogènes.","L’offre reste aussi concentrée, car chaque restaurant est seul à vendre son menu.","L’offre se concentre davantage, car les restaurants de la ville servent tous des repas."],"key":0,"hint":"Le nombre change. La variété des menus reste.","why":"L’arrivée d’offreurs peut pousser vers la concurrence monopolistique sans rendre leurs produits homogènes.","context":""},
+  {"id":79,"lesson":2,"type":"choice","p":"Deux magasins vendent la même farine. L’un offre la livraison et l’autre se limite au retrait. Que faut-il préciser pour juger l’homogénéité ?","options":["Si l’on compare la farine seule ou la farine avec les services associés.","Si le volume total de farine vendu est identique dans les deux magasins.","Si l’on compte les concurrents au niveau local ou national, sans tenir compte de la livraison.","Si le prix de la farine est identique, indépendamment du service proposé."],"key":0,"hint":"De quoi est composée l’offre que le client achète ?","why":"La farine peut être homogène alors que les offres des magasins sont différenciées par leurs services.","context":""},
+  {"id":80,"lesson":3,"type":"choice","p":"Dans le doc 5 sur les revêtements de sol, lequel de ces faits constitue une entente ?","options":["Des fabricants conviennent du tarif qu’ils proposeront aux hôpitaux.","Des fabricants relèvent séparément leurs tarifs après une hausse commune des coûts.","Un fabricant ajuste seul son tarif après avoir lu le tarif public d’un rival.","Des fabricants choisissent séparément le même tarif d’après leurs propres coûts."],"key":0,"hint":"Cherche une décision commune entre concurrents.","why":"L’accord sur les prix remplace des décisions que les fabricants devraient prendre séparément.","context":""},
+  {"id":81,"lesson":3,"type":"choice","p":"Dans le doc 5, comment qualifier un marché dominé par Forbo, Gerflor et Tarkett ?","options":["Un oligopole.","Un monopole naturel.","Une concurrence parfaite.","Un marché avec un seul acheteur."],"key":0,"hint":"Compte les fabricants importants.","why":"Trois principaux offreurs caractérisent un oligopole. Leur entente est une pratique qui réduit encore la concurrence.","context":""},
+  {"id":82,"lesson":3,"type":"choice","p":"Quel effet de l’entente sur le lino est mis en avant pour les hôpitaux dans le reportage ?","options":["Ils risquent de payer plus cher, car les devis se concurrencent moins.","Ils bénéficient d’une remise plus forte, car la coordination rend les fournisseurs plus rivaux.","Ils paient le même prix que sans entente, puisque les trois fournisseurs sont encore présents.","Ils paient moins cher, car un prix fixé en commun oblige chaque fournisseur à réduire sa marge."],"key":0,"hint":"Compare des fournisseurs qui rivalisent et des fournisseurs qui s’accordent.","why":"Si les fournisseurs alignent leurs propositions en secret, les hôpitaux bénéficient moins de la concurrence entre eux.","context":""},
+  {"id":83,"lesson":3,"type":"choice","p":"Quel détail du reportage sur le lino renseigne le mieux sur la coordination entre fabricants ?","options":["Des réunions discrètes sous des noms de code.","Des offres de produits semblables adressées aux mêmes hôpitaux.","Une concentration des ventes entre trois grandes marques.","Une hausse simultanée des coûts de fabrication."],"key":0,"hint":"Cherche une action faite ensemble, pas une simple ressemblance.","why":"Les réunions discrètes illustrent une concertation. Des produits proches ou des clients communs ne prouvent pas un accord.","context":""},
+  {"id":84,"lesson":3,"type":"choice","p":"Pourquoi les fabricants ont-ils intérêt à cacher une réunion destinée à fixer les prix ?","options":["Un accord entre rivaux sur leurs prix est illicite.","Le secret empêche surtout l’hôpital de connaître le prix inscrit sur le devis.","Un accord sur les prix devient illicite uniquement quand tous les acheteurs protestent.","Le problème principal est que chaque fabricant a consulté les prix publics des autres."],"key":0,"hint":"Repense à l’intervention de l’Autorité de la concurrence dans le doc 5.","why":"La fixation concertée de prix réduit la concurrence. La dissimulation vise à éviter que l’accord soit repéré.","context":""},
+  {"id":85,"lesson":3,"type":"choice","p":"Dans le doc 5, quel organisme a sanctionné l’entente des fabricants ?","options":["L’Autorité de la concurrence.","La commission d’achat des hôpitaux.","Le syndicat professionnel des fabricants.","La direction de l’établissement qui a lancé l’appel d’offres."],"key":0,"hint":"Distingue l’organisme de surveillance et les clients.","why":"Le dossier illustre l’intervention de l’Autorité de la concurrence face à un accord sur les prix.","context":""},
+  {"id":86,"lesson":3,"type":"multi","p":"Quelles situations suffisent à identifier une entente entre concurrents ?","options":["Elles adoptent un prix minimum commun.","Elles se répartissent les clients par zone.","Deux concurrents affichent le même prix après l’avoir fixé séparément.","Plusieurs vendeurs réduisent séparément leur prix parce que leurs coûts baissent."],"key":[0,1],"hint":"Le mot important est « ensemble ».","why":"Les accords de prix et de répartition de clientèle restreignent la concurrence entre vendeurs.","context":""},
+  {"id":87,"lesson":3,"type":"choice","p":"Les prix de toutes les marques montent après une hausse du coût de la matière première. Quelle information permettrait d’écarter l’explication d’une simple réaction parallèle ?","options":["Des messages où les marques conviennent des nouveaux tarifs.","Des relevés montrant que les prix ont augmenté le même jour.","Des documents montrant une augmentation commune du coût des matières premières.","Des relevés montrant des tarifs proches avant et après la hausse."],"key":0,"hint":"Cherche une trace d’accord explicite.","why":"Une évolution des prix en parallèle peut avoir une cause commune. Des messages fixant les tarifs ensemble montrent une concertation.","context":""},
+  {"id":88,"lesson":3,"type":"order","p":"Remets dans l’ordre le mécanisme de l’entente dans le cas des hôpitaux.","options":["Les fabricants se concertent.","Ils coordonnent leurs offres de prix.","La rivalité sur les prix entre fournisseurs diminue.","Les hôpitaux peuvent payer davantage."],"key":[0,1,2,3],"hint":"Pars de la décision des vendeurs et termine par l’effet pour les clients.","why":"Concertation → offres coordonnées → moins de rivalité → prix potentiellement plus élevés.","context":""},
+  {"id":89,"lesson":3,"type":"choice","p":"Pourquoi le contrôle d’une ressource rare peut-il fermer un marché à de nouveaux vendeurs ?","options":["Les concurrents ne peuvent pas facilement produire sans cet intrant.","Les concurrents peuvent produire avec un intrant équivalent, mais le nom de la ressource reste rare.","La ressource est rare, donc les clients se concertent pour négocier un prix unique.","Le contrôle de la ressource réduit le coût de production de tous les entrants."],"key":0,"hint":"Regarde ce dont un nouvel offreur aurait besoin pour entrer.","why":"Le contrôle d’un intrant indispensable prive les candidats d’un moyen de produire.","context":""},
+  {"id":90,"lesson":3,"type":"choice","p":"Quelle barrière illustre De Beers dans le cours ?","options":["Le contrôle de l’approvisionnement en diamants bruts.","La différenciation du produit grâce à une nouvelle technique de taille.","Les coûts fixes d’un réseau de boutiques difficile à dupliquer.","La fixation d’un prix de vente commun par des détaillants rivaux."],"key":0,"hint":"De quoi un vendeur de diamants a-t-il besoin ?","why":"Le contrôle de l’accès aux diamants donne un pouvoir sur ses concurrents et sur la quantité mise sur le marché.","context":""},
+  {"id":91,"lesson":3,"type":"choice","p":"Des vignerons veulent produire un vin lié à des parcelles très limitées. Une entreprise contrôle presque toutes ces parcelles. Quelle barrière domine ?","options":["Le contrôle de parcelles rares nécessaires pour produire ce vin.","Une innovation de production qui rend les vins concurrents moins attractifs.","Des coûts fixes de distribution qui rendent un seul réseau rentable.","Une entente entre les vignerons pour se répartir les acheteurs."],"key":0,"hint":"La ressource est ici la terre.","why":"L’accès aux parcelles nécessaires est limité. De nouveaux producteurs peuvent avoir du mal à entrer sur ce marché précis.","context":""},
+  {"id":92,"lesson":3,"type":"choice","p":"Que peut changer l’arrivée de sources de diamants indépendantes de De Beers ?","options":["Elle affaiblit la barrière si les rivaux ont désormais accès à ces sources.","Elle renforce la barrière si tous les producteurs accèdent à davantage de fournisseurs indépendants.","Elle maintient la barrière si les clients considèrent les nouveaux diamants comme de bons substituts.","Elle suffit à rendre le marché parfaitement concurrentiel, même s’il reste très concentré."],"key":0,"hint":"Une barrière perd de sa force si des solutions de remplacement apparaissent.","why":"D’autres sources d’approvisionnement rendent l’entrée plus facile et peuvent réduire le pouvoir du vendeur dominant.","context":""},
+  {"id":93,"lesson":3,"type":"choice","p":"Pourquoi l’Airwrap illustre-t-il le pouvoir de marché de Dyson à son lancement ?","options":["L’innovation différencie l’Airwrap des appareils disponibles.","La part de Dyson dans le segment montre que le prix lui est imposé par ses rivaux.","Le prix de lancement élevé suffit à montrer que Dyson fixe tous les prix des appareils de coiffage.","La notoriété de Dyson suffit à établir qu’un accord limite la rivalité entre fabricants."],"key":0,"hint":"Distingue le produit innovant et le marché plus large.","why":"Le doc 6 présente un produit qui combine des fonctions de manière nouvelle. Il donne à Dyson une marge sur le prix dans le segment étudié.","context":""},
+  {"id":94,"lesson":3,"type":"multi","p":"Même avec un produit unique, de quels éléments Dyson doit-il tenir compte pour fixer son prix ?","options":["Du budget et de ce que les clients sont prêts à payer.","Des solutions de coiffage de remplacement.","D’un tarif commun aux fabricants que Dyson serait tenu d’appliquer.","Du prix de ses seuls appareils, même quand les clients peuvent se tourner vers d’autres marques."],"key":[0,1],"hint":"Les clients peuvent renoncer ou choisir une autre solution.","why":"Être faiseur de prix donne une marge de décision. La demande et les substituts limitent cette marge.","context":""},
+  {"id":95,"lesson":3,"type":"multi","p":"Qu’est-ce qui peut réduire le pouvoir de marché obtenu grâce à une innovation ?","options":["Des concurrents lancent des solutions comparables.","Une technologie de remplacement devient plus attractive.","La fabrication de produits comparables devient plus difficile.","Les appareils concurrents deviennent moins faciles à obtenir."],"key":[0,1],"hint":"Cherche ce qui rend l’entreprise moins indispensable.","why":"La concurrence revient si les clients trouvent de bonnes alternatives. Un monopole d’innovation peut donc être temporaire.","context":""},
+  {"id":96,"lesson":3,"type":"choice","p":"Un nouveau vendeur ne peut entrer sans investir lourdement dans des rails et des gares. Pourquoi le cours parle-t-il de monopole naturel ?","options":["Le coût d’un second réseau complet peut décourager l’entrée.","Le coût élevé d’un billet prouve que les voyageurs n’ont qu’un seul fournisseur.","La première compagnie bénéficie d’un monopole d’innovation dès qu’elle installe ses rails.","Le réseau reste unique parce que les compagnies qui l’utilisent pratiquent forcément le même tarif."],"key":0,"hint":"Le coût vient surtout des infrastructures fixes.","why":"Des coûts fixes élevés peuvent rendre plus économique l’utilisation d’un seul réseau pour desservir le marché.","context":""},
+  {"id":97,"lesson":3,"type":"choice","p":"Le réseau ferré est unique mais plusieurs compagnies utilisent les mêmes rails. Où l’idée de monopole naturel s’applique-t-elle le plus directement ?","options":["Au réseau de rails lui-même.","Aux billets vendus par l’ensemble des compagnies.","À chaque compagnie sur l’ensemble de ses trajets.","Au marché de la vente des trains aux compagnies."],"key":0,"hint":"Distingue l’infrastructure du service fourni dessus.","why":"Le coût de duplication concerne le réseau. Plusieurs offreurs de transport peuvent utiliser une même infrastructure.","context":""},
+  {"id":98,"lesson":3,"type":"choice","p":"Une entreprise puissante vend temporairement à un prix très bas pour décourager les entrants. Quel terme correspond au mécanisme étudié ?","options":["Une stratégie de prix prédateurs.","Une promotion destinée à faire connaître le produit.","Une baisse de prix rendue possible par une baisse des coûts.","Une entente entre offreurs sur un prix minimum."],"key":0,"hint":"La baisse vise à faire sortir des rivaux ou à empêcher leur arrivée.","why":"Le mécanisme de prédation utilise un prix très bas pour décourager la concurrence. Le but décrit peut être de remonter ensuite le prix.","context":""},
+  {"id":99,"lesson":3,"type":"choice","p":"Quelle différence aide à distinguer une promotion ordinaire d’une stratégie de prédation ?","options":["La prédation vise à évincer ou décourager des concurrents.","La prédation se reconnaît au seul fait que la baisse est temporaire.","La prédation suppose que des concurrents s’accordent sur le tarif réduit.","La prédation se reconnaît dès que le prix passe sous celui d’un rival."],"key":0,"hint":"Concentre-toi sur l’objectif et la situation de marché.","why":"Un prix bas seul n’établit pas une prédation. Le mécanisme étudié repose sur une stratégie d’éviction.","context":""},
+  {"id":100,"lesson":3,"type":"choice","p":"Dans le mécanisme décrit par le doc 6 bis, pourquoi le laboratoire accepterait-il de vendre très bas pendant un temps ?","options":["Les pertes temporaires pourraient être compensées plus tard si la concurrence recule.","La hausse du volume des ventes compense automatiquement un prix inférieur au coût.","Le laboratoire compte baisser son prix de façon permanente après la sortie des rivaux.","Le laboratoire accepte une marge réduite pour faciliter l’arrivée de nouveaux fabricants de génériques."],"key":0,"hint":"Lis le scénario en deux temps.","why":"Le dossier présente d’abord l’éviction ou la dissuasion, puis la possibilité de remonter les prix. Il s’agit du mécanisme reproché dans le document.","context":""},
+  {"id":101,"lesson":3,"type":"order","p":"Remets dans l’ordre le scénario de prix prédateurs étudié dans le doc 6 bis.","options":["Des concurrents proposent ou envisagent des génériques.","L’entreprise en place pratique des prix très bas pour les décourager.","Des rivaux sortent du marché ou renoncent à entrer.","L’entreprise peut tenter de remonter ses prix."],"key":[0,1,2,3],"hint":"La hausse éventuelle arrive une fois la pression concurrentielle réduite.","why":"L’idée est de supporter un coût aujourd’hui afin de retrouver une marge sur le prix quand les rivaux ont reculé.","context":""},
+  {"id":102,"lesson":3,"type":"order","p":"Remets dans l’ordre l’explication du pouvoir de marché par une ressource rare.","options":["Un acteur contrôle une ressource indispensable.","Les entrants ne trouvent pas d’accès à la ressource.","Les clients ont moins de vendeurs de remplacement.","L’acteur dispose d’une plus grande marge pour influencer le prix."],"key":[0,1,2,3],"hint":"Relie l’obstacle à l’entrée aux options des clients.","why":"Le contrôle de la ressource limite l’entrée de concurrents, ce qui réduit les choix des acheteurs.","context":""},
+  {"id":103,"lesson":3,"type":"order","p":"Remets dans l’ordre l’évolution possible du pouvoir de prix d’une entreprise innovante.","options":["L’entreprise lance une innovation.","Elle est d’abord seule à fournir ce produit nouveau.","Elle dispose temporairement d’une forte marge sur le prix.","Des concurrents proposent des alternatives et cette marge peut diminuer."],"key":[0,1,2,3],"hint":"La dernière étape implique l’arrivée de concurrents.","why":"L’innovation ouvre un avantage initial qui peut s’atténuer avec les imitations ou les substituts.","context":""},
+  {"id":104,"lesson":3,"type":"multi","p":"Lesquels des cas suivants illustrent une barrière à l’entrée étudiée en séance 3 ?","options":["Construire le réseau exige des dépenses importantes avant la première vente.","Une société contrôle le gisement indispensable.","Une technologie unique est difficile à reproduire.","Les nouveaux vendeurs disposent déjà des mêmes équipements que les entreprises en place.","Les clients changent facilement de fournisseur quand le prix augmente."],"key":[0,1,2],"hint":"Repère ce qui rend l’arrivée d’un producteur difficile.","why":"Le coût fixe, le contrôle d’une ressource et la difficulté de reproduire une innovation freinent l’entrée.","context":""},
+  {"id":105,"lesson":3,"type":"choice","p":"Quelle comparaison entre une entente et une barrière à l’entrée est juste ?","options":["L’entente coordonne les rivaux présents. La barrière décourage les entrants.","L’entente décourage les entrants. La barrière organise un accord entre tous les rivaux présents.","L’entente et la barrière exigent toutes deux un accord entre les entreprises présentes.","L’entente et la barrière nécessitent toutes deux la disparition d’au moins un vendeur actuel."],"key":0,"hint":"L’une touche la rivalité actuelle et l’autre les entrants potentiels.","why":"Les deux mécanismes peuvent augmenter le pouvoir de marché, par des voies différentes.","context":""},
+  {"id":106,"lesson":3,"type":"choice","p":"Un produit existe en rayon chez plusieurs concurrents, mais un vendeur lance un modèle avec une fonctionnalité exclusive. Quelle source de pouvoir de marché est la mieux illustrée ?","options":["Une innovation qui différencie son offre.","Une entente entre détaillants.","Une ressource minière rare.","Un monopole naturel dû à un réseau."],"key":0,"hint":"L’avantage vient du produit nouveau.","why":"Une fonctionnalité difficile à reproduire rend les autres offres moins proches et peut donner au vendeur une marge sur le prix.","context":""},
+  {"id":107,"lesson":3,"type":"choice","p":"Une société est seule à produire un bien mais les clients peuvent s’en passer facilement. Quel effet cette possibilité a-t-elle ?","options":["Elle réduit sa marge pour fixer un prix élevé.","Elle augmente sa marge pour fixer un prix élevé, car elle est le seul vendeur.","Elle lui permet de relever ses prix sans influencer sa quantité vendue.","Elle le rend preneur de prix au même titre qu’un producteur en concurrence parfaite."],"key":0,"hint":"Que font les clients si le prix dépasse ce qu’ils sont prêts à payer ?","why":"Le client peut renoncer à acheter. Le pouvoir de marché reste limité par sa décision.","context":""},
+  {"id":108,"lesson":3,"type":"graph","p":"Clique sur la phase qui correspond à la remontée des prix après le départ d’un rival.","chart":{"title":"Prix d’un produit et sortie du rival","labels":["Avant","Guerre des prix","Après la sortie"],"values":[75,25,90],"unit":"€","max":100,"source":"Exemple fictif"},"key":[2],"hint":"Repère la phase après la barre du prix très bas.","why":"La barre « Après la sortie » se situe à 90 €. Le prix avait été abaissé à 25 € pendant la phase d’éviction."},
+  {"id":109,"lesson":3,"type":"graph","p":"Sélectionne les fabricants qui détiennent ensemble au moins 90 % des ventes en prenant les trois plus grands.","chart":{"title":"Parts sur un marché de revêtements de sol","labels":["A","B","C","D","E"],"values":[40,34,19,4,3],"unit":"%","max":100,"source":"Exemple fictif"},"key":[0,1,2],"hint":"Trie mentalement les hauteurs des barres.","why":"Les trois plus grands font 40 + 34 + 19 = 93 %. Ils concentrent la plus grande partie du marché."},
+  {"id":110,"lesson":3,"type":"graph","p":"Clique sur le marché où l’accès à une ressource unique est le plus contrôlé par une seule entreprise, selon cette mesure.","chart":{"title":"Part de la ressource contrôlée par le premier acteur","labels":["A","B","C","D"],"values":[18,46,99,67],"unit":"%","max":100,"source":"Exemple fictif"},"key":[2],"hint":"La barre la plus haute représente le contrôle le plus important.","why":"C atteint 99 %. Si cette ressource est indispensable et difficile à remplacer, cela peut former une forte barrière."},
+  {"id":111,"lesson":3,"type":"graph","p":"Dans cet exemple, sélectionne les périodes où le nouvel appareil est seul dans son segment avant l’arrivée de produits comparables.","chart":{"title":"Nombre d’offreurs du nouveau type d’appareil","labels":["Lancement","An 1","An 2","An 3"],"values":[1,1,2,4],"unit":"offreurs","max":5,"source":"Exemple fictif"},"key":[0,1],"hint":"Cherche toutes les barres qui valent 1.","why":"Au lancement et en an 1 il n’y a qu’un offreur. L’entrée commence en an 2."},
+  {"id":112,"lesson":3,"type":"choice","p":"Voici une affirmation à compléter : « Le contrôle d’un gisement renforce le pouvoir de marché. » Quelle suite explique le mécanisme ?","options":["Le contrôle du gisement freine l’entrée et réduit les solutions de remplacement des acheteurs.","Le contrôle du gisement rend la demande moins forte, ce qui réduit le nombre d’acheteurs.","Le contrôle du gisement rend le produit identique d’un vendeur à l’autre, ce qui crée de l’atomicité.","Le contrôle du gisement répartit les coûts fixes entre les vendeurs, ce qui freine l’entrée."],"key":0,"hint":"Explique le lien de cause à effet avant de donner un exemple.","why":"L’explication montre comment la difficulté d’entrer donne au vendeur plus de marge sur le prix. Citer De Beers serait l’illustration.","context":""},
+  {"id":113,"lesson":3,"type":"choice","p":"Quelle donnée serait la plus utile pour savoir si l’avantage de l’Airwrap peut durer ?","options":["Le délai et la difficulté pour les rivaux de proposer un produit comparable.","Le montant des ventes au lancement, même sans information sur les rivaux.","Le prix de lancement comparé aux anciens produits Dyson uniquement.","Le nombre de modèles différents que Dyson vend déjà."],"key":0,"hint":"Le critère concerne l’entrée d’offres proches.","why":"Si les concurrents peuvent reproduire ou remplacer rapidement le produit, son avantage initial risque de durer moins longtemps.","context":""},
+  {"id":114,"lesson":3,"type":"choice","p":"Si deux réseaux de distribution parallèles desservent les mêmes clients, quelle difficulté peut expliquer la présence habituelle d’un seul réseau ?","options":["Le coût de deux infrastructures est élevé pour desservir les mêmes clients.","Le prix du service augmente automatiquement quand chaque réseau fait circuler plus d’usagers.","Le réseau le plus ancien garde un monopole d’innovation aussi longtemps qu’il fonctionne.","Deux réseaux rendent nécessaire une entente sur le prix du service."],"key":0,"hint":"Les câbles et installations doivent être financés avant les ventes.","why":"Faire deux fois les mêmes investissements fixes peut augmenter le coût total de desserte.","context":""},
+  {"id":115,"lesson":3,"type":"choice","p":"Un cartel ne contrôle aucun gisement et n’a rien inventé. Pourquoi peut-il tout de même exercer un pouvoir de marché ?","options":["Ses membres réduisent la rivalité entre eux en coordonnant leurs prix.","Ses membres exercent leur pouvoir de marché parce qu’ils vendent un produit de même qualité.","Ses membres deviennent preneurs de prix dès qu’ils ont adopté ensemble un tarif commun.","Ses membres coordonnent leurs prix, ce qui garantit que les acheteurs ne réduiront jamais leurs achats."],"key":0,"hint":"Les sources du pouvoir de marché peuvent exister séparément.","why":"La coordination des vendeurs suffit à réduire une partie de la concurrence, même sans ressource rare ni innovation.","context":""},
+  {"id":116,"lesson":3,"type":"multi","p":"Quels éléments renforcent l’explication d’un monopole naturel dans l’exemple du réseau ferroviaire ?","options":["Le réseau exige un investissement initial important.","Il serait coûteux de construire un réseau parallèle sur le même trajet.","Les billets sont différenciés selon les horaires et les compagnies.","Plusieurs compagnies peuvent vendre des billets sur la même voie."],"key":[0,1],"hint":"Retiens les éléments qui concernent les infrastructures.","why":"Des coûts fixes élevés et la duplication coûteuse du réseau expliquent le cas naturel étudié.","context":""},
+  {"id":117,"lesson":3,"type":"choice","p":"Quel exemple est le plus adapté pour illustrer une barrière par les coûts fixes dans une réponse au contrôle ?","options":["Construire des rails et des gares avant de vendre un trajet.","Payer un conducteur pour chaque trajet supplémentaire.","Acheter le carburant nécessaire pour chaque trajet effectué.","Verser une commission pour chaque billet vendu."],"key":0,"hint":"Cherche une dépense d’infrastructure qui existe avant la vente.","why":"Le rail illustre des coûts fixes élevés qui freinent l’entrée. Les autres cas illustrent la différenciation, l’entente ou le contrôle d’une ressource.","context":""},
+  {"id":118,"lesson":3,"type":"choice","p":"Une entreprise vend moins cher une semaine parce qu’elle a trouvé une méthode de production moins coûteuse. Quelle conclusion peut-on tirer ?","options":["La baisse des coûts explique un prix inférieur et le prix seul ne prouve pas une prédation.","Le prix plus bas prouve une prédation même si la baisse des coûts l’explique.","Le prix plus bas suffit à établir l’existence d’un accord avec un rival.","La baisse des coûts suffit à établir que le vendeur détient un monopole naturel."],"key":0,"hint":"Cherche une raison économique autre que l’éviction.","why":"La baisse des coûts permet de réduire le prix sans présumer une stratégie de sortie des concurrents.","context":""},
+  {"id":119,"lesson":3,"type":"choice","p":"Un fabricant contrôle les stocks d’une ressource rare. Par quel autre moyen que le choix direct du prix peut-il peser sur le marché ?","options":["En gardant une partie des stocks hors du marché ou en les remettant en vente.","En ajustant ses stocks sans modifier la quantité totale proposée à la vente.","En supposant que le volume de ses stocks détermine directement ce que chaque acheteur veut payer.","En vendant toutes ses réserves quel que soit le prix, comme un offreur sans marge de décision."],"key":0,"hint":"Le contrôle de l’approvisionnement donne aussi une influence sur les quantités disponibles.","why":"En retenant ou en libérant des stocks, un acteur dominant peut influer sur l’offre disponible et donc sur le prix.","context":""}
+];
+const main = document.querySelector('#main');
+const side = document.querySelector('#side');
+const key = 'ses-chapitre3-quiz-120-v2';
+const seriesSize = 10;
+const seriesCount = bank.length / seriesSize;
+const lessons = ['Évolutions et indices','Structures de marché','Pouvoir de marché'];
+const modes = {choice:'QCM',multi:'Choix multiples',order:'À remettre en ordre',num:'Calcul',graph:'Graphique interactif'};
+const alphabet = 'ABCDE';
+const fmt = (n, digits) => n.toLocaleString('fr-FR',digits === undefined ? {} : {minimumFractionDigits:digits,maximumFractionDigits:digits});
+const escape = (s='') => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let saveAvailable = true;
+
+function shuffle(values) {
+  const shuffled = values.slice();
+  for (let i=shuffled.length-1;i>0;i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [shuffled[i],shuffled[j]] = [shuffled[j],shuffled[i]];
+  }
+  return shuffled;
+}
+
+function makePlan() {
+  const pools = lessons.map((_,i)=>shuffle(bank.filter(q=>q.lesson===i+1)));
+  const rounds = Array.from({length:seriesCount},()=>[]);
+  // Reserve one graph per series, rotating which lesson supplies it.
+  for (const [i,round] of rounds.entries()) {
+    const pool = pools[i%3];
+    round.push(pool.splice(pool.findIndex(q=>q.type==='graph'),1)[0].id);
+  }
+  for (const [i,round] of rounds.entries()) {
+    for (const pool of pools) {
+      round.push(...pool.splice(0,3).map(q=>q.id));
+    }
+    rounds[i] = shuffle(round);
+  }
+  return rounds;
+}
+
+function newState() {
+  return {
+    rounds:makePlan(), series:0, position:0, phase:'quiz', answers:{}, hints:{},
+    dismissed:{}, scores:[], options:bank.map(q=>q.options ? shuffle(q.options.map((_,i)=>i)) : null)
+  };
+}
+
+function load() {
+  try {
+    const data = JSON.parse(localStorage.getItem(key));
+    if (data?.rounds?.length===seriesCount && new Set(data.rounds.flat()).size===bank.length &&
+        ['quiz','review','final'].includes(data.phase) && data.options?.length===bank.length &&
+        Number.isInteger(data.series) && data.series>=0 && data.series<seriesCount &&
+        Number.isInteger(data.position) && data.position>=0 && data.position<seriesSize &&
+        data.answers && data.scores && data.hints && data.dismissed) return data;
+  } catch {
+    // The quiz also works without persistent browser storage.
+  }
+  return newState();
+}
+
+let state = load();
+function save() {
+  try { localStorage.setItem(key,JSON.stringify(state)); }
+  catch { saveAvailable = false; }
+}
+
+const current = () => bank[state.rounds[state.series][state.position]];
+function numeric(value) {
+  const raw = String(value ?? '').trim().replace(/\s/g,'').replace(/−/g,'-').replace(',','.');
+  return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw) ? Number(raw) : NaN;
+}
+function answered(q, answer=state.answers[q.id]) {
+  if (q.type==='num') return Number.isFinite(numeric(answer));
+  if (q.type==='order') return answer?.length===q.options.length;
+  if (q.type==='multi' || q.type==='graph') return Boolean(answer?.length);
+  return Number.isInteger(answer);
+}
+function right(q, answer=state.answers[q.id]) {
+  if (!answered(q,answer)) return false;
+  if (q.type==='num') return Math.abs(numeric(answer)-q.key)<=.500001*10**(-q.digits);
+  if (q.type==='multi' || q.type==='graph') return answer.length===q.key.length && q.key.every(i=>answer.includes(i));
+  if (q.type==='order') return q.key.every((i,j)=>answer[j]===i);
+  return answer===q.key;
+}
+const isMany = q => q.type==='multi' || (q.type==='graph' && q.key.length>1);
+const seriesIds = () => state.rounds[state.series];
+const totalMarked = () => state.scores.length*seriesSize;
+const totalCorrect = () => state.scores.reduce((a,b)=>a+b,0);
+
+function chart(q) {
+  const d=q.chart;
+  const ticks = d.max===1400 ? [0,400,800,1200] : [0,d.max/2,d.max];
+  const bars = d.values.map((val,i)=>{
+    const selected = (state.answers[q.id] || []).includes(i);
+    const aria = `${d.labels[i]}, ${fmt(val)} ${d.unit}`;
+    return `<button type="button" class="column" data-value="${i}" aria-label="${escape(aria)}" aria-pressed="${selected}" style="--height:${val/d.max*100}%"><span class="well"><span class="value">${fmt(val)}</span><span class="bar" aria-hidden="true"></span></span><span class="tick">${escape(d.labels[i])}</span></button>`;
+  }).join('');
+  return `<figure class="chart"><h3>${escape(d.title)}</h3><div class="axis">${escape(d.unit)}</div><div class="chart-scroll" ${d.values.length>6?'tabindex="0" role="region" aria-label="Graphique défilable"':''}><div class="plot ${d.values.length>6?'wide':''}"><span class="y-offset"></span>${ticks.map(v=>`<div aria-hidden="true" class="gridline" style="--ratio:${v/d.max}"><span>${fmt(v)}</span></div>`).join('')}${bars}</div></div><figcaption>${escape(d.source)}</figcaption></figure>`;
+}
+
+function answerUI(q) {
+  const value = state.answers[q.id];
+  if (q.type==='graph') return `<p class="instruction">${isMany(q)?'Sélectionne toutes les barres qui conviennent.':'Sélectionne une barre.'}</p>${chart(q)}`;
+  if (q.type==='num') {
+    const digits = q.digits===0 ? 'Donne un nombre entier.' : `Arrondis à ${q.digits} décimale${q.digits>1?'s':''}.`;
+    return `<label class="instruction" for="answer">${digits} Virgule ou point accepté.</label><div class="number-area"><input id="answer" name="answer" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Ta réponse" value="${escape(value ?? '')}">${q.unit ? `<span>${escape(q.unit)}</span>`:''}<button type="button" class="btn secondary" data-action="sign" aria-label="Changer le signe">±</button></div>`;
+  }
+  const picked = q.type==='order' ? value || [] : [];
+  const selectedOrder = q.type==='order' && picked.length
+    ? `<ol class="order-list">${picked.map(i=>`<li><button type="button" data-remove="${i}" aria-label="Retirer ${escape(q.options[i])}">${escape(q.options[i])}</button></li>`).join('')}</ol>`
+    : '';
+  const instructions = {
+    choice:'Choisis une seule réponse.',
+    multi:'Coche toutes les réponses qui conviennent.',
+    order:'Touche les propositions dans le bon ordre. Tu peux toucher une étape placée pour la retirer.'
+  };
+  return `<p class="instruction">${instructions[q.type]}</p>${selectedOrder}<div class="options">${state.options[q.id].map((i,n)=>{
+    const selected = (q.type==='multi' ? value?.includes(i) : value===i) || false;
+    const taken = picked.includes(i);
+    return `<button type="button" class="option ${taken?'order-taken':''}" data-value="${i}" ${q.type==='order'?(taken?'disabled':''):`aria-pressed="${selected}"`}><span class="symbol" aria-hidden="true">${selected?'✓':alphabet[n]}</span><span>${escape(q.options[i])}</span></button>`;
+  }).join('')}</div>`;
+}
+
+function renderSide() {
+  const isQuiz = state.phase==='quiz';
+  const complete = totalMarked();
+  const ids = seriesIds();
+  const attempted = ids.filter(id=>answered(bank[id])).length;
+  side.innerHTML = `<h2>Ta progression</h2>
+    <div class="track" role="progressbar" aria-label="Parcours corrigé" aria-valuenow="${complete}" aria-valuemin="0" aria-valuemax="${bank.length}"><span style="width:${complete/bank.length*100}%"></span></div>
+    <div class="track-text"><span>${complete} / ${bank.length} corrigées</span><strong>${Math.round(complete/bank.length*100)} %</strong></div>
+    ${isQuiz ? `<hr><div class="stats-name">Série ${state.series+1} / ${seriesCount}</div><p>${attempted} / ${seriesSize} réponses</p><nav class="steps" aria-label="Questions de la série">${ids.map((id,i)=>`<button type="button" class="step ${answered(bank[id])?'done':state.dismissed[id]?'skipped':''}" data-position="${i}" aria-label="Question ${i+1}, ${answered(bank[id])?'répondue':'sans réponse'}" ${i===state.position?'aria-current="true"':''}>${i+1}</button>`).join('')}</nav>` : ''}
+    <hr><p class="muted">${saveAvailable?'Progression enregistrée sur ce navigateur.':'Ce navigateur ne permet pas la reprise après fermeture.'}</p>`;
+}
+
+function renderQuiz() {
+  const q = current();
+  const showHint = Boolean(state.openHint?.[q.id]);
+  main.innerHTML = `<div class="meta"><span class="eyebrow">Série ${state.series+1} / ${seriesCount} · Question ${state.position+1} / ${seriesSize}</span><span class="tag">${modes[q.type]}</span></div>
+    <h2 tabindex="-1" class="question" id="question">${escape(q.p)}</h2>
+    <p class="label">Séance ${q.lesson} · ${lessons[q.lesson-1]}</p>
+    ${q.context ? `<p class="context">${escape(q.context)}</p>` : ''}
+    ${answerUI(q)}
+    <div class="actions">
+      <div>${state.position>0 ? '<button class="btn secondary" data-action="back">Retour</button>' : ''}<button class="btn hint" data-action="hint" aria-expanded="${showHint}" aria-controls="hint">Indice</button></div>
+      <div><button class="btn secondary" data-action="skip">Passer</button><button class="btn primary" data-action="next" ${!answered(q)?'disabled':''}>${state.position===seriesSize-1?'Voir la correction':'Suivante'}</button></div>
+    </div>
+    <div id="hint" class="hintbox" ${showHint?'':'hidden'}><p>${escape(q.hint)}</p></div>`;
+}
+
+function answerText(q,value) {
+  if (q.type==='num') return value===undefined ? 'Sans réponse' : `${String(value)}${q.unit?' '+q.unit:''}`;
+  if (q.type==='graph') return value?.length ? value.map(i=>`${q.chart.labels[i]} (${fmt(q.chart.values[i])} ${q.chart.unit})`).join(' · ') : 'Sans réponse';
+  if (Array.isArray(value)) return value.length ? value.map(i=>q.options[i]).join(q.type==='order'?' → ':' · ') : 'Sans réponse';
+  return q.options?.[value] ?? 'Sans réponse';
+}
+
+function renderReview() {
+  const ids = seriesIds();
+  const score = state.scores[state.series];
+  const hintsUsed = ids.filter(id=>state.hints[id]).length;
+  main.innerHTML = `<div class="eyebrow">Série ${state.series+1} / ${seriesCount}</div>
+    <h2 tabindex="-1" class="result-title">Correction de la série</h2>
+    <div class="score"><strong>${score} / ${seriesSize}</strong><span>${hintsUsed} indice${hintsUsed===1?'':'s'} utilisé${hintsUsed===1?'':'s'} · aucun point retiré</span></div>
+    <p class="instruction">Ouvre une question pour voir le raisonnement.</p>
+    <div class="review-tools"><button type="button" class="btn secondary" data-action="mistakes" aria-pressed="false" ${score===seriesSize?'disabled':''}>Mes erreurs (${seriesSize-score})</button><button type="button" class="btn secondary" data-action="expand">Ouvrir les corrections</button></div>
+    ${ids.map((id,i)=>{
+      const q=bank[id];
+      const ok=right(q);
+      const solution=q.type==='num'?fmt(q.key,q.digits):q.key;
+      return `<details class="correction" data-correct="${ok}"><summary><span class="${ok?'good':'bad'}">${i+1}. ${ok?'✓':'×'}</span> ${escape(q.p)}</summary><div class="details"><p><b>Ta réponse</b> · ${escape(answerText(q,state.answers[id]))}</p><p><b>Réponse attendue</b> · ${escape(answerText(q,solution))}</p><p>${escape(q.why)}</p></div></details>`;
+    }).join('')}
+    <div class="actions"><button class="btn primary" data-action="continue">${state.series===seriesCount-1?'Voir ma moyenne générale':'Série suivante'}</button></div>`;
+}
+
+function renderFinal() {
+  const score=totalCorrect();
+  const average=score/seriesCount;
+  main.innerHTML = `<div class="eyebrow">12 séries terminées</div><h2 tabindex="-1" class="result-title">Ta moyenne générale</h2>
+    <div class="score"><strong>${fmt(average,1)} / 10</strong><span>${score} bonnes réponses sur ${bank.length} · ${fmt(average*2,1)} / 20</span></div>
+    <h3>Résultat par séance</h3><ul class="breakdown">${lessons.map((title,i)=>{
+      const questions=bank.filter(q=>q.lesson===i+1);
+      return `<li><span>${escape(title)}</span><strong>${questions.filter(q=>right(q)).length} / ${questions.length}</strong></li>`;
+    }).join('')}</ul>
+    <h3>Scores des séries</h3><div class="round-grid">${state.scores.map((n,i)=>`<div class="round-score">Série ${i+1} · <strong>${n}/10</strong></div>`).join('')}</div>
+    <div class="actions"><button class="btn secondary" data-action="lastReview">Dernière correction</button><button class="btn primary" data-action="restart">Recommencer</button></div>`;
+}
+
+function render(focus=false, selector='h2') {
+  if (state.phase==='review') renderReview();
+  else if (state.phase==='final') renderFinal();
+  else renderQuiz();
+  renderSide();
+  if (focus) main.querySelector(selector)?.focus();
+}
+
+function go(position) {
+  state.position=position;
+  save();
+  render(true);
+  main.scrollIntoView({block:'nearest'});
+}
+
+function advance(skip=false) {
+  const q=current();
+  if (!skip && !answered(q)) return;
+  if (skip) {
+    delete state.answers[q.id];
+    state.dismissed[q.id]=true;
+  }
+  if (state.position < seriesSize-1) {
+    go(state.position+1);
+    return;
+  }
+  const unvisited = seriesIds().findIndex(id=>!answered(bank[id])&&!state.dismissed[id]);
+  if (unvisited>=0) {
+    go(unvisited);
+    const note=document.createElement('p');
+    note.className='report';
+    note.setAttribute('role','status');
+    note.textContent='Il reste des questions sans réponse. Réponds ou utilise « Passer » pour les compter à zéro.';
+    main.append(note);
+    return;
+  }
+  state.scores[state.series]=seriesIds().filter(id=>right(bank[id])).length;
+  state.phase='review';
+  save();
+  render(true);
+  main.scrollIntoView({block:'nearest'});
+}
+
+function pick(q,i) {
+  const chartScroll = main.querySelector('.chart-scroll')?.scrollLeft;
+  if (q.type==='order') state.answers[q.id]=[...(state.answers[q.id] || []),i];
+  else if (isMany(q)) {
+    const selected=state.answers[q.id] || [];
+    state.answers[q.id]=selected.includes(i)?selected.filter(v=>v!==i):[...selected,i];
+  } else if (q.type==='graph') {
+    state.answers[q.id]=state.answers[q.id]?.includes(i)?[]:[i];
+  } else state.answers[q.id]=i;
+  delete state.dismissed[q.id];
+  save();
+  render(false);
+  if (chartScroll !== undefined) main.querySelector('.chart-scroll').scrollLeft = chartScroll;
+  const target=main.querySelector(q.type==='order'?`[data-remove="${i}"]`:`[data-value="${i}"]`);
+  target?.focus({preventScroll:true});
+}
+
+main.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if (!button) return;
+  const {action,value,remove}=button.dataset;
+  if (value!==undefined) {pick(current(),Number(value));return;}
+  if (remove!==undefined) {
+    const id=current().id;
+    state.answers[id]=state.answers[id].filter(i=>i!==Number(remove));
+    save();
+    render(false);
+    main.querySelector(`[data-value="${remove}"]`)?.focus({preventScroll:true});
+    return;
+  }
+  switch(action) {
+    case 'hint': {
+      const q=current();
+      const hint=document.querySelector('#hint');
+      state.hints[q.id]=true;
+      hint.hidden = button.getAttribute('aria-expanded')==='true';
+      button.setAttribute('aria-expanded',String(!hint.hidden));
+      state.openHint ??= {};
+      state.openHint[q.id]=!hint.hidden;
+      save();
+      break;
+    }
+    case 'sign': {
+      const input=main.querySelector('#answer');
+      const value=input.value.trim();
+      input.value=/^[-−]/.test(value)?value.slice(1):'-'+value.replace(/^\+/,'');
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+      input.focus();
+      break;
+    }
+    case 'back': go(state.position-1); break;
+    case 'next': advance(); break;
+    case 'skip': advance(true); break;
+    case 'mistakes': {
+      const active=button.getAttribute('aria-pressed')!=='true';
+      button.setAttribute('aria-pressed',String(active));
+      main.querySelectorAll('details[data-correct="true"]').forEach(item=>{item.hidden=active;});
+      const visible=[...main.querySelectorAll('details:not([hidden])')];
+      main.querySelector('[data-action="expand"]').textContent=visible.every(item=>item.open)?'Fermer les corrections':'Ouvrir les corrections';
+      break;
+    }
+    case 'expand': {
+      const items=[...main.querySelectorAll('details:not([hidden])')];
+      const open=items.some(item=>!item.open);
+      items.forEach(item=>{item.open=open;});
+      button.textContent=open?'Fermer les corrections':'Ouvrir les corrections';
+      break;
+    }
+    case 'continue':
+      if (state.series===seriesCount-1) state.phase='final';
+      else {state.series++;state.position=0;state.phase='quiz';}
+      save();
+      render(true);
+      main.scrollIntoView({block:'nearest'});
+      break;
+    case 'lastReview': state.phase='review'; save(); render(true); break;
+    case 'restart':
+      state=newState();
+      save();
+      render(true);
+      main.scrollIntoView({block:'nearest'});
+      break;
+  }
+});
+
+main.addEventListener('input',event=>{
+  if (event.target.id!=='answer') return;
+  const q=current();
+  state.answers[q.id]=event.target.value;
+  delete state.dismissed[q.id];
+  save();
+  main.querySelector('[data-action="next"]').disabled=!answered(q);
+  renderSide();
+});
+
+main.addEventListener('keydown',event=>{
+  if (event.key==='Enter' && event.target.id==='answer') {event.preventDefault();advance();}
+});
+
+side.addEventListener('click',event=>{
+  const button=event.target.closest('[data-position]');
+  if (button && state.phase==='quiz') go(Number(button.dataset.position));
+});
+
+save();
+render();
+</script>
+</body>
+</html>
